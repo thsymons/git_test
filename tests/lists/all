@@ -1,0 +1,22 @@
+# master regression list containing all other regression lists
+--uvm_test demo_seq_test
+
+
+# First line must be an individual test
+example_test -sim-opts "+UVM_TESTNAME=demo_example_test"
+
+#-l progress.cfg
+
+fast_test -sim-opts "+UVM_TESTNAME=demo_fast_test"
+
+# Tests DPI signaling utility that
+jobman_timeout_test -sim-opts "+UVM_TESTNAME=demo_jobman_timeout_test +loop_iterations=1000000"
+
+reg_sequences_hang --uvm_test demo_reg_sequences_hang_test --map AHB --max_quit 99
+rng_test -rtl-sim-opts "+UVM_TESTNAME=demo_rng_test"
+
+dynamic_test -sim-opts="+seq=demo_example_dynamic_vseq"
+stim2cov_example_test -sim-opts="+UVM_TESTNAME=demo_seq_test +seq=demo_ral_test_vseq +RAL_TEST +STIM_COV=1 +STIM_COV_LOOPS=10 +ASSERTOFF=ALL +HWSW_CHECKER_OFF +ENABLE_INT_HANDLER_M_ISR=0 +ENABLE_INT_HANDLER_H_ISR=0"
+
+
+

@@ -1,0 +1,7 @@
+#!/bin/csh -f
+
+vmanager -32 -cs -execcmd "launch jobman.vsif"
+while (! -e DONE)
+  sleep 5
+end
+sleep 60

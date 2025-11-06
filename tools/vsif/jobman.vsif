@@ -1,0 +1,17 @@
+session demo_regression {
+    top_dir : <text>JOBMAN_RUN_DIRECTORY/vm_sessions</text>;
+    max_runs_in_parallel : 850;
+    master_submission_policy : execute_locally;
+    //JOBMAN_LSF_SETTINGS
+    post_session_script:  $ATTR(top_dir)/../vm_post_session.sh ;
+    queuing_policy : round_robin;
+}
+
+group demo_regression {
+    scan_script: "$RUN_ENV(VMANAGER_HOME)/bin/vm_scan.pl JOBMAN_RUN_DIRECTORY/tbname.flt";
+    pre_group_script: <text> ln -s JOBMAN_RUN_DIRECTORY/Makefile Makefile ; JOBMAN_MAKE_TEST ; ln -sf $DIR(chain)/vm_brun.log JOBMAN_COMP_OPT_LOG ; </text>;
+    
+    #include "JOBMAN_RUN_DIRECTORY/testlist"
+
+}
+

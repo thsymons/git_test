@@ -1,0 +1,3 @@
+// List instances and initialization values - used by --rand_init option
+// Can be used to override random initialization applied to full DUT
+// e.g. tb_top.top_testbench.foobar 0

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE ruleset PUBLIC "-//DVT//ruleset" "ruleset.dtd">
+<ruleset library="UVM" version="2">
+  <category name="Project-Specific Ruleset">
+  </category>
+</ruleset>
+
+<!-- 
+And any project-specific rules not in the Cirrus standard rulesets.
+
+This file and the Cirrus basic ruleset will be included by default when running
+the command: rake -B tb_lint
+-->
+

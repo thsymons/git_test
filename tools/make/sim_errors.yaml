@@ -1,0 +1,891 @@
+# List of compile-time and simulation-time warnings that should be promoted to warnings,
+# left as warnings or suppressed.
+# Disposition:
+#   ERROR    - promote to error
+#   WARNING  - leave as warning
+#   SUPPRESS - suppress warning (will not be displayed in log file)
+#   DEFAULT  - let tools process as normal
+#
+# Any warnings not listed here will be promoted to errors.  You do
+# not need to list them here if you want them promoted.
+#
+# To add a new warning, copy the template below and fill it in.
+# Please try to place new items in sorted order (sorted by Token)
+#
+# When this file is changed, you need to update the generated files that are used
+# to manage the warnings.  You can do that as follows:
+#
+#   rake promote_warnings
+#
+#  Any files changed will be p4 edited.  You will need to submit them to perforce.
+#
+#- Token: ID
+#  Disposition: ERROR
+#  Tools: xmelab xmsim
+#  Description:
+#  Comments:
+#  Reviewed:
+#
+#  The Description and Comments parts my span multiple lines, but the subsequent lines
+#  must be indented past the item name.
+#  Quotes are not necessary, but if used, they should wrap the entire section
+#
+
+- Token: CUVIHR
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: This virtual interface data type declaration specifies an interface that contains
+    at least one hierarchical reference to an expression that is located outside the interface,
+    which is illegal, according to strictest interpretation of the SystemVerilog LRM.
+    Although this is currently supported, all hierarchical references, in the specified
+    interface declaration, should be removed to make that interface completely suitable
+    for use inside a virtual interface declaration.
+  Comments: 'Illegal usage but widely used'
+  Reviewed: ''
+
+- Token: BADPRF
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: The -linedebug option may have an adverse performance impact.
+  Comments: 'Should be just a warning'
+  Reviewed: ''
+
+- Token: CNTSEV
+  Disposition: WARNING
+  Tools: xmelab xmsim
+  Description: "Cannot increase severity of mnemonic."
+  Comments: ''
+  Reviewed: ''
+
+- Token: ACTBDN
+  Disposition: ERROR
+  Tools: xmelab xmsim
+  Description: The assertion control task takes optional arguments to specify which
+    assertions will be modified by the task. In addition to an optional argument to
+    specify the depth of traversal
+  Comments: ''
+  Reviewed: ERROR
+
+- Token: B2BD2A
+  Disposition: WARNING
+  Tools: xmelab
+  Description: Allows connect rules to be placed at instance ports that share same net
+  Comments: ''
+  Reviewed: ''
+
+- Token: BADTMP
+  Disposition: DEFAULT
+  Tools: ''
+  Description: ''
+  Comments: already a fatal in 19.03-s006
+  Reviewed: ''
+
+- Token: BDLPAT
+  Disposition: WARNING so we can find out what it means.
+  Tools: xmvlog
+  Description: 'The hdl.var variable LIB_MAP is a list of mappings of source paths
+    to library names. The specified path does not exist.  Paths are relative to the
+    location of the hdl.var file where they are listed, not relative to the current
+    working directory.  Example:   DEFINE LIB_MAP ( ./lib1 => lib1, ./libs/stuff.v
+    => stuff)'
+  Comments: Not in dollar
+  Reviewed: 'Yes'
+
+- Token: BNDMEM
+  Disposition: ERROR
+  Tools: xmvlog xmelab xmsim
+  Description: An expression supplied as a memory index is outside of the declared
+    range. An assignment will have no effect and the value of a reference will be
+    'X'. See the LRM [11.5.1 ( IEEE 1800-2012)]
+  Comments: ''
+  Reviewed: 'Yes'
+
+- Token: BNDWRN
+  Disposition: ERROR
+  Tools: xmvlog xmelab xmsim
+  Description: An expression supplied as the single index in a bit-select
+  Comments: ''
+  Reviewed: ERROR
+
+- Token: CGDEFN
+  Disposition: At least WARNING
+  Tools: xmelab xmsim
+  Description: bless exceptions in .json file.  ERROR if we can get away with it.
+  Comments: use either option.name or the set_inst_name method.
+  Reviewed: ''
+
+- Token: CGNSWA
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim
+  Description: Currently, a covergroup is not (de)selected with the "-all" option
+    of the (de)select_coverage command. Use the coverage metric "-covergroup" with
+    the (de)select_coverage command to (de)select a covergroup.
+  Comments: From MEMS list
+  Reviewed: 'Yes'
+
+- Token: COVCGN
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim
+  Description: Coverage configuration command set_covergroup -new_instance_reporting
+  Comments: SUPPRESS
+  Reviewed: From MEMS list
+
+- Token: COVDCL
+  Disposition: WARNING
+  Tools: xmelab xmsim
+  Description: at least.  Bless exceptions in .json
+  Comments: SUPPRESS
+  Reviewed: From MEMS list
+
+- Token: COVDNC
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim
+  Description: Verilog library cells are modules defined with the `celldefine compiler   directive
+    or modules compiled with -v/-y options. Coverage inside Verilog   library cells
+    and VHDL vital cells is not enabled by default. To score  coverage for such cells,
+    specify the "set_libcell_scoring" command in the   coverage configuration file,
+    and then pass it to xmelab using the "-COVFILE"  command-line option.
+  Comments: There could be a case where we would want to collect coverage inside a
+    `celldefine especially if it is one that we developed. Leave as a warning?
+  Reviewed:
+
+- Token: COVEOS
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim
+  Description: Currently, by default, coverage is not scored for expressions containing
+    struct datatypes. In 13.1 release, such expressions can be scored using the  \"set_expr_scoring
+    -struct\" coverage configuration file command. In subsequent  releases, the default
+    scoring of expressions containing struct datatypes will be  enabled and a coverage
+    configuration file command will be provided to revert to  the old behavior. This
+    change may prevent refinements from 13.1 release to be applied on coverage databases
+    generated using subsequent releases in the default mode
+  Comments: Warning in dollar at the present time.
+  Reviewed: 'Yes'
+
+- Token: COVMDD
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: Toggle coverage for bit
+  Comments: wire
+  Reviewed: and struct multi-dimensional static arrays and vectors is not supported
+    by default. To enable toggle coverage on for these data types
+
+- Token: COVNOE
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim
+  Description: Scoring mode on one or more modules is allowed only if expression coverage
+    is enabled on that module either through -coverage option to xmelab
+  Comments: Updated by nwooster 4/20/20
+  Reviewed:
+
+- Token: COVNOEN
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: Toggle coverage for systemverilog enumerated nets and variables  can
+    be enabled using the 'set_toggle_scoring -sv_enum' command in  the coverage configuration
+    file. Toggle coverage for systemverilog  enumerated members in structures can
+    be enabled using the  'set_toggle_scoring -sv_enum -sv_struct_with_enum' command.
+  Comments: It sounds like this is something we may want to enable or disable at various
+    times. I do not believe we want to promote it to an error.
+  Reviewed: 'Yes'
+
+- Token: COVNSO
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: '/proj/mahoney/workareas/nwooster/trunk/chip/mahoney/verification/functional/tools/bin/mahoney_code.ccf:23 Scoring of "event" is not supported for the set_coverable_operators -all command in the current release. However, it will be supported in a future release. To score "event" in the current release, use "-event_or" with the set_coverable_operators command, along with appropriate options of the set_coverable_statements command.'
+  Comments: Updated by nwooster 4/20/20
+  Reviewed:
+
+- Token: COVNTS
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: Toggle coverage for reg input ports is not supported.
+  Comments: Need a coverage expert.  Does this mean that if we promoted this to an
+    error that we would have to manually exclude every reg input port? If so
+  Reviewed:
+
+- Token: COVUCC
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: '/proj/mahoney/workareas/nwooster/trunk/chip/mahoney/verification/functional/tb/memory/mahoney_efuse_backdoor_mem_if.sv,43|26): Block and Expression coverage types are not supported inside SystemVerilog classes. Use CCF command to enable type-based block and expression control coverage. There may also be other such classes in the design.'
+  Comments: Updated by nwooster 4/20/20
+  Reviewed:
+
+- Token: COVSEC
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim
+  Description: The specified expression evaluates to a constant. As a result
+  Comments: ''
+  Reviewed: SUPPRESS
+
+- Token: COVUTA
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: 'Toggle coverage is not supported for SystemVerilog integer, real,
+    string, dynamic array, array of enum and reference ports. It is also not supported
+    for VHDL multi-dimensional array and array of record. e.g Verilog/SystemVerilog:
+    byte r1; longint r2; shortreal r1; reg [15:0]r3[]; logic [0:19]/*sparse*/logic[1073741824:0];
+    string str; ref reg ref_i, VHDL: type MD1 is array(1 downto 0) of std_logic_vector(1
+    downto 0); type MD2 is array(1 downto 0, 1 downto 0) of std_logic; This warning
+    is reported only for the first occurrence.'
+  Comments: Need a coverage expert.  If we would have to insert thousands of manual
+    exclusions in order to promote this to anerror then we should keep it as a warning
+  Reviewed:
+
+- Token: COVUTP
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: '(/proj/mahoney/workareas/nwooster/trunk/vip/vip_spi/sv/spi_if.sv,151|15): By default, Block, Expression, Toggle, and FSM coverage types are not supported for type-parameterized modules. There may also be other such modules in the design.'
+  Comments: Updated by nwooster 4/20/20
+  Reviewed:
+
+- Token: COVNTC
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: 'Toggle coverage for declarative item my_full_name (file : /proj/mahoney/workareas/nwooster/trunk/vip/vip_ahb/sv/ahb_if.sv, line: 164) will not be done, because it is declared as a constant..'
+  Comments: Updated by nwooster 4/20/20
+  Reviewed:
+
+- Token: COVVPO
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim
+  Description: The CCF command "set_optimize -vlog_prune_on" speeds up runtime for
+    expression coverage. With usage of this command, expression coverage collections
+    inside always blocks are done only if the output is changed during the simulation
+    cycle. To collect expression coverage for all possible triggers, this command
+    must not be used.
+  Comments: From MEMS list
+  Reviewed: 'Yes'
+
+- Token: WCOVPT
+  Disposition: SUPPRESS
+  Tools: xmsim
+  Description: '/proj/mahoney/workareas/nwooster/trunk/vip/tbip_asp/sv/tbip_asp_reg_coverage.sv:394: The coverpoint worklib.tbip_asp_pkg::tbip_asp_reg_coverage::asp_cg.cp_asp_rx_twofs_en is not dumped to the coverage database because all bins are empty.'
+  Comments: Updated by nwooster 4/20/20
+  Reviewed:
+
+- Token: CRCCON
+  Disposition: WARNING
+  Tools: xmelab
+  Description: Matching signatures are rare but can legally happen. The elaboration
+    is resolving the situation by creating a unique signature.
+  Comments: This is a warning that the tool's internal hash table has to use indirection
+    -- so what for us.  Leave it as a warning in case it helps Cadence fix some future
+    bug.
+  Reviewed: 'Yes'
+
+- Token: CSINFI
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: The indicated net has no explicit declaration and it has no drivers.  Although
+    this is legal Verilog
+  Comments: ERROR (if possible)
+  Reviewed: Number of legacy changes may prevet us from making this an error
+
+- Token: CUNSVI
+  Disposition: WARNING
+  Tools: xmelab
+  Description: SystemVerilog interface encountered in the AMS design. Discipline resolution
+    has been skipped
+  Comments: Leave as a warning
+  Reviewed: ''
+
+- Token: CUSTSNF
+  Disposition: WARNING
+  Tools: xmelab
+  Description: ignore connect modules on nodes that don't exist
+  Comments: ''
+  Reviewed: ''
+
+- Token: CUVIHR
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: This virtual interface data type declaration specifies an interface
+    that contains at least one hierarchical reference to an expression that is located
+    outside the interface
+  Comments: all hierarchical references in the specified interface declaration
+  Reviewed:
+
+- Token: CUVMPW
+  Disposition: ERROR
+  Tools: xmelab
+  Description: The size (width) of the external connection expression does not match
+    the size of the internal port.  External/internal sizes are shown in the warning
+    message.
+  Comments: port size connection mismatch.
+  Reviewed: 'Yes'
+
+- Token: CUVUKP
+  Disposition: WARNING
+  Tools: xmelab
+  Description: The indicated parameter override names a parameter that does not exist
+    in the instantiated module.  This parameter override will be ignored.
+  Comments: We are getting this from behavioral code inductor_model_core line 35.  I
+    do not know if it can be fixed.
+  Reviewed: 'Yes'
+
+- Token: CUVWSB
+  Disposition: WARNING
+  Tools: xmelab
+  Description: The indicated module instance does not specify a connection for each
+    inout port in the module port list.  The specified inout ports are left unconnected.
+  Comments: Really needs to be a warning early in the design.  Absolutely must be
+    a warning at gate level sim. Consider promoting to an error later in the project?
+  Reviewed: 'Yes'
+
+- Token: CUVWSI
+  Disposition: WARNING
+  Tools: xmelab
+  Description: The indicated module instance does not specify a connection for each
+    input port in the module port list.  The specified input ports are left unconnected.
+  Comments: Leave as a warning and justify. Waive in the criteria.json.  Maybe make
+    it an error late in the project?
+  Reviewed: 'Yes'
+
+- Token: CUVWSP
+  Disposition: WARNING
+  Tools: xmelab xmsim
+  Description: The indicated module instance does not specify a connection for each
+    output port in the module port list.  The specified output ports are left unconnected.
+  Comments: Cannot be an error because of things like qbar pins.  Maybe SUPPRESS at
+    gates.
+  Reviewed: 'Yes'
+
+- Token: DSEM2009
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim
+  Description: SystemVerilog simulation semantics as per IEEE 1800-2009 STD will be
+    invoked by default in IUS 15.1 and later releases. For backward compatibility,
+    a switch "-disable_sem2009" has been introduced. Simulation results may differ
+    when -disable_sem2009 is used from the default behavior due to changed behavior
+    of clocking blocks, program blocks, release on a variable, pre-nba region callbacks
+    and simulation cycle differences. Refer to the User Documentation for more information.
+  Comments: No matter which compatibility we use
+    we get one warning or the other.  Disable the warning about using the
+    most up-to-date semantics
+  Reviewed:
+
+- Token: DSEMEL
+  Disposition: WARNING
+  Tools: xmelab
+  Description: SystemVerilog simulation semantics as per IEEE 1800-2009 STD will be
+    invoked by default in IUS 15.1 and later releases. For backward compatibility,
+    a switch "-disable_sem2009" has been introduced. If you do not intend to use IEEE
+    1800-2009 simulation semantics, use "-disable_sem2009" option.  The design can
+    be run using "-check_sem2009_impact" option to check if it contains SystemVerilog
+    constructs that are affected by SV 2009 semantics.  Messages prefixed with keyword
+    SEM2009_IMPACT will be printed in xmelab and xmsim or xrun logfile(s). If such
+    messages are printed, IEEE 1800-2009 simulation semantics can affect the simulation
+    output of the design.  Simulation results may differ when -disable_sem2009 is
+    used from the default behavior due to changed behavior of clocking blocks, program
+    blocks, release on a variable, pre-nba region callbacks and simulation cycle differences.
+  Comments: No diagnostic for 2009+ semantics error if older.
+  Reviewed:
+
+- Token: ENUMERR
+  Disposition: SUPPRESS
+  Tools: ''
+  Description: Enumerated type should be cast
+  Comments: ''
+  Reviewed: ''
+
+- Token: ENVDEPRREN
+  Disposition: SUPPRESS
+  Tools: xmvlog xmelab xmsim
+  Description: The Environment Variable is deprecated and shall be removed in a future
+    release.  Modify your setup to use the suggested Xcelium Environment Variable
+    instead.
+  Comments: 'Even when we run the following commands before running jobman: unsetenv
+    MSIRUN_HISTORY_OFF unsetenv MSXRUN_HISTORY_OFF We still see the following warning:
+    xrun: *W ENVDEPRREN: Environment Variable (MSIRUN_HISTORY_OFF) is deprecated.
+    Use (MSXRUN_HISTORY_OFF) instead.'
+  Reviewed:
+
+- Token: EXPLBL
+  Disposition: ERROR
+  Tools: xmvlog
+  Description: If the end or join keyword for a named statement block contains a label
+  Comments: clock_pkg.sv line 51 seems to have a false positive.
+  Reviewed:
+
+- Token: FAAOP1
+  Disposition: ERROR
+  Tools: xmvlog xmelab xmsim
+  Description: The task or function call shown in the error message, does not specify
+    all formal output arguments in the actual argument list. The task or function
+    call shown in the error message, does not specify all formal output arguments
+    in the actual argument list.
+  Comments: From MEMS list.  Warning fixed in trucks/dollar
+  Reviewed: 'Yes'
+
+- Token: FAAOP2
+  Disposition: ERROR
+  Tools: xmvlog xmelab xmsim
+  Description: The task or function call
+  Comments: ''
+  Reviewed: ERROR
+
+- Token: FUNTSK
+  Disposition: SUPPRESS
+  Tools: xmvlog xmelab xmsim
+  Description: In order to invoke functions that return a value like a task
+  Comments: SUPPRESS In the VIP area
+  Reviewed:
+
+- Token: ILLPDX
+  Disposition: ERROR
+  Tools: xmvlog
+  Description: The ports on a module may be either given with a "list of ports" (12.3.2)
+    syntax or a "list of port declarations" (12.3.4) syntax.  If the latter is used,
+    it is not legal to have dual declarations for a module port.
+  Comments: ILLPDX (<fname>) Multiple declarations for a port not allowed in module
+    with ANSI list of port declarations THIS SHOULD BE FIXED! Remove once we fix it.
+    See boost_wrapper.sv for an example, port rst_pclk_b
+  Reviewed: 'Yes'
+
+- Token: LIBNOU
+  Disposition: SUPPRESS
+  Tools: xmvlog
+  Description: A -v or -y option was used to specify a library
+  Comments: SUPPRESS
+    Several of these are for cells inside of foundtry-provided libraries that
+    we have no business touching. We might wish to ignore this warning altogether.
+  Reviewed:
+
+- Token: MACRDF
+  Disposition: WARNING
+  Tools: xmvlog
+  Description: The specified text macro was redefined. The new definition will be
+    used in all future references rather than the old definition.
+  Comments: There are times we must do this.  Convert wreals to wires and such in
+    various contexts
+  Reviewed: 'Yes'
+
+- Token: MACCDF
+  Disposition: SUPPRESS
+  Tools: xmvlog
+  Description: The text macro 'DISABLE_ABV' has also been defined on the command line using the -DEFINE command line option.  The compiler will ignore the definition for -DEFINE option found on the command line after the first definition.
+  Comments: Hit during GLS, nwooster 4/25/2020
+  Reviewed: 'Yes'
+
+- Token: MCDAMS
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim
+  Description: Analog signal probing for AMS design is not supported with -mcdump
+    option. Tool will probe only digital signal in Multicore shm dumpling flow.
+  Comments: This is informative and would be counter-productive to make it an error
+  Reviewed: 'Yes'
+
+- Token: MISOPT
+  Disposition: DEFAULT
+  Tools: ''
+  Description: ''
+  Comments: already a fatal in 19.03-s007
+  Reviewed: ''
+
+- Token: MTDYNUSE
+  Disposition: WARNING
+  Tools: xmsim
+  Description: SHM probe is configured with dynamic object dumping enabled. This is
+    likely to degrade probing performance.
+  Comments: Leave as a warning and justify. Waive in the criteria.json.  Maybe make
+    it an error late in the project?
+  Reviewed: ''
+
+- Token: MULPROF
+  Disposition: DEFAULT
+  Tools: ''
+  Description: ''
+  Comments: already a fatal in 19.03-s006
+  Reviewed: ''
+
+- Token: NCEXDEP
+  Disposition: ERROR
+  Tools: xmvlog xmelab xmsim
+  Description: The executable name is deprecated and shall be removed in a future
+    release.  Modify your setup to use the suggested Xcelium executable name instead.
+  Comments: Warning removed from dollar.  Can be promoted to error
+  Reviewed: 'Yes'
+
+- Token: NOCMIC
+  Disposition: WARNING
+  Tools: xmvlog
+  Description: A block comment is enclosed within the '/*' and '*/' characters. The
+    starting sequence of a block comment was encountered within a block comment. Such
+    nested comments often indicate an editing error in the placement or spelling of
+    the block comment characters. To avoid unexpected results
+  Comments: Folks may need to do this temporarily to experiment with their code.  Should
+    be removed before we release the project.
+  Reviewed:
+
+- Token: NOSYST
+  Disposition: SUPPRESS
+  Tools: xmvlog
+  Description: A system function was invoked as if it were a system task.  This is
+    only a warning.  The call will be made and the return value will be ignored.
+  Comments: 'UVM code may generate this warning: we might not be able to make it an
+    ERROR NOSYST System function ''$value$plusargs'' invoked as a task. Return value
+    will be ignored. $sscanf() $value$plusargs() $test$plusargs() There is no reason
+    why we sould not fix these. Often times, we should provide a default plusarg value,
+    or uvm_fail when $test$plusargs() fails. If we really do not care, then cast to
+    void''(). We have gazoodles of these warnings, so I will turn it off for the moment'
+  Reviewed: 'Yes'
+
+- Token: NOUNAD
+  Disposition: SUPPRESS
+  Tools: ''
+  Description: 'Unadorned class reference.  Usually just needs #() to specify default
+    parameter.'
+  Comments: ''
+  Reviewed: ''
+
+- Token: NOUNIT
+  Disposition: DEFAULT
+  Tools: ''
+  Description: ''
+  Comments: already a fatal in 19.03-s006
+  Reviewed: ''
+
+- Token: NSPMAL
+  Disposition: ''
+  Tools: xmvlog
+  Description: The -NOASSERT_SYNTH_PRAGMA option is intended for use with property
+    processing only.  Using the option suppresses the creation of properties from
+    certain synthesis pragmas.  The option was found without -ASSERT or without any
+    external property file specifying options -PROPFILE
+  Comments: ''
+  Reviewed: Paul Adeleke
+
+- Token: NSVCER
+  Disposition: SUPPRESS
+  Tools: xmvlog xmelab xmsim
+  Description: Real valued operands in case equality/inequality expressions are not
+    standard Verilog
+  Comments: SUPPRESS
+    NSVCER is a warning about using case (in)equality operators with (w)reals
+  Reviewed:
+
+- Token: PMBDVM
+  Disposition: ERROR
+  Tools: xmvlog
+  Description: When using an out of block task or function declaration
+  Comments: and because earlier versions of the tool did not enforce the matching
+    this will be treated as a warning.  The value from the prototype declaration
+    will be used.
+  Reviewed:
+
+- Token: PMBMDVN
+  Disposition: ERROR
+  Tools: xmvlog
+  Description: When using an out of block task or function declaration
+  Comments:
+  Reviewed:
+
+- Token: PRAASL
+  Disposition: WARNING
+  Tools: xsim
+  Description: Wavefile probe warnings
+  Comments: ''
+  Reviewed: ''
+
+- Token: PRDASL
+  Disposition: WARNING
+  Tools: xmsim
+  Description: Wavefile probe warnings
+  Comments: ''
+  Reviewed: ''
+
+- Token: PRHOPT
+  Disposition: WARNING
+  Tools: xmsim
+  Description: The design contains optimized signals. To improve simulation performance
+    these signals are excluded.
+  Comments: Leave as a warning and justify. Waive in the criteria.json.  Maybe make
+    it an error late in the project?
+  Reviewed: ''
+
+- Token: PRLDYN
+  Disposition: WARNING
+  Tools: xmsim
+  Description: The design contains dynamic objects. The "-all" option excludes dynamic
+    objects to improve performance. To enable probing of dynamic objects the "-all
+    -dynamic" options should be added to the probe command.
+  Comments: Leave as a warning and justify. Waive in the criteria.json.  Maybe make
+    it an error late in the project?
+  Reviewed: ''
+
+- Token: PRQASL
+  Disposition: WARNING
+  Tools: xmsim
+  Description: Array larger than 1000 elements
+  Comments: ''
+  Reviewed: ''
+
+- Token: PRPSWM
+  Disposition: WARNING
+  Tools: xmsim
+  Description: Protected/encrypted signal will not be probed
+  Comments:
+  Reviewed:
+
+- Token: PRPWML
+  Disposition: WARNING
+  Tools: xmsim
+  Description: 'Protected limit warning count reached (10). Additional warnings will not be reported.'
+  Comments:
+  Reviewed:
+
+- Token: PSTYPO
+  Disposition: ''
+  Tools: xmvlog
+  Description: PSL statements can be embedded in comments by using special keywords
+    'psl' or 'sugar'.  The parser found a comment that begins with a possible misspelling
+    of these keywords.  The comment has been ignored. Check that the misspelling is
+    intended. Contact Cadence if you would like other misspellings to be noted that
+    are not caught by this check.  suppress warning on bad psl statements
+  Comments: From MEMS list
+  Reviewed: ''
+
+- Token: REARGF
+  Disposition: DEFAULT
+  Tools: ''
+  Description: ''
+  Comments: already a fatal in 19.03-s006
+  Reviewed: ''
+
+- Token: RECOMP
+  Disposition: SUPPRESS
+  Tools: ''
+  Description: Recompiling module
+  Comments: ''
+  Reviewed: ''
+
+- Token: RELINT
+  Disposition: ERROR
+  Tools: xmvlog xmelab xmsim
+  Description: A real argument is passed to the system task or to a function at a
+    point where an integer argument is expected.
+  Comments: If this is intended
+  Reviewed: the author should provide a cast so that we know it is intentional
+
+- Token: RNDNOXCEL
+  Disposition: 'WARNING
+
+    For dollar, we default to the Xcelligen constraint solver.  We have a line in
+    our wsenv file to change it back to the old solver.'
+  Tools: xmelab smsim
+  Description: The legacy SystemVerilog constraint solver is in the process of being
+    deprecated. Xceligen will become the default constraint solver in a coming release.
+  Comments: Pass the '-xceligen on' switch to use the new solver
+    and eliminate this warning.
+  Reviewed:
+
+- Token: RNDXCELON
+  Disposition: SUPPRESS
+  Tools: ''
+  Description: Xcelign is the default server
+  Comments: ''
+  Reviewed: ''
+
+- Token: SAWSTP
+  Disposition: SUPPRESS
+  Tools: xmvlog
+  Description: The time unit "step", when used in a time literal, is interpreted as
+    being equivalent to the current precision.
+  Comments: Of COURSE it is the minimum step size of the timeprecision.  That is exactly
+    what the designer intended.  Why is this even a warning?  We get it from generated
+    behavioral code.
+  Reviewed: 'Yes'
+
+- Token: SPDUSD
+  Disposition: SUPPRESS
+  Tools: xmvlog
+  Description: The command line specified an include directory to be look for tick-include
+    files but is was never used. Please consider remove this directory from the command
+    line for performance reason.
+  Comments: This is benign. We have consistent directory structires for classes of
+    testbench items
+    and not all directories are used as include directories (sparse usage).
+    There really is not a reason to require that each item be treated as a special
+    case
+  Reviewed:
+
+- Token: SRCDEPR
+  Disposition: SUPPRESS
+  Tools: xmvlog xmelab xmsim
+  Description: The indicated source keyword/task/function/macro is deprecated and
+    shall be removed in a future release.  Modify your source code to use the suggested
+    Xcelium name instead.
+  Comments: Xcelium wants us to change references to INCA to XCELIUM
+    but that would make it difficult to run simulations under Incisiv should
+    we run into tool bugs between
+  Reviewed:
+
+- Token: TOOMNL
+  Disposition: DEFAULT
+  Tools: ''
+  Description: ''
+  Comments: already a fatal in 19.03-s008
+  Reviewed: ''
+
+- Token: TOOMNO
+  Disposition: DEFAULT
+  Tools: ''
+  Description: ''
+  Comments: already a fatal in 19.03-s009
+  Reviewed: ''
+
+- Token: TOOMNW
+  Disposition: ''
+  Tools: xmvlog xmelab
+  Description: Only one working library specification option (-WORK) is allowed per
+    invocation of xmvlog. Only the first definition will be used in this run.
+  Comments: Should/can this be cleaned up?
+  Reviewed: ''
+
+- Token: TSNSPK
+  Disposition: WARNING
+  Tools: ''
+  Description: 'timescale is not specified for the package.  The default timescale of 1ns/1ns will be assumed for this package'
+  Comments: Default is valid
+  Reviewed: ''
+
+- Token: TOOMNW
+  Disposition: DEFAULT
+  Tools: ''
+  Description: ''
+  Comments: already a fatal in 19.03-s010
+  Reviewed: ''
+
+- Token: UEXPSC
+  Disposition: ''
+  Tools: xmvlog
+  Description: This unexpected semicolon is non-standard SystemVerilog and should
+    be removed.
+  Comments: Remove if we can.
+  Reviewed: ''
+
+- Token: WRMNZD
+  Disposition: ERROR at time 0+ if  we can promote to error and filter out occurrances
+    at time zero.
+  Tools: xmelab xmsim
+  Description: The wreal net specified has multiple drivers that are driving values
+    other than wrealZState.  The resolved value of this net will be wrealXState
+    for a wreal1driver net.  In the wreal4state net case
+  Comments: ''
+  Reviewed: ''
+
+- Token: ZROMCW
+  Disposition: WARNING
+  Tools: xmvlog xmelab xmsim
+  Description: the expression in this multiple concatenation will be evaluated for side
+    effects but it will not contribute to the value of the enclosing concatenation.  This
+    behavior is compliant with Verilog1800-2009
+  Comments:
+  Reviewed:
+
+- Token: LPASEN
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: LPDUNC
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: LPDUPM
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: ILLOBJM
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: MUDFTPD
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: ILPWRDM
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: ILDCND
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: RDFPDMM
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: MAPAOSW
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: ILIOPT
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: PDNTMCG
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For CPF support
+  Comments: added nwooster 4/22
+  Reviewed:
+
+- Token: XPWDIS
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For XPROP support
+  Comments: added nwooster 5/25
+  Reviewed:
+
+- Token: MXWARN
+  Disposition: SUPPRESS
+  Tools: xmelab
+  Description: For GLS support
+  Comments: added nwooster 5/22
+  Reviewed:
+
+- Token: FMULTR
+  Disposition: WARNING
+  Tools: xmvlog
+  Description: for UNL netlist, use -F with absolute path for .f
+  Comments: added mli1 13APR2021
+  Reviewed:
+
+- Token: NO_INSTALL_PATH
+  Disposition: SUPPRESS
+  Tools: xmelab xmsim xrun
+  Description: This occurs in replays following the update from xcelium/23.03.001 to xcelium/23.09.003.
+  Comments: Search for -log_install_path on support.cadence.com, for additional background info on this.
+  Reviewed:
+

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE waivers PUBLIC "-//DVT//waivers" "waivers.dtd" >
+<waivers version="1">
+  <waiver name="MS VIPs" severity="DISABLED">
+    <description>Disable for MS VIPs</description>
+    <match path="*/bhv_model_ip/*" />
+  </waiver>
+  <waiver name="BHV models" severity="DISABLED">
+    <description>Disable for RNM models</description>
+    <match path="*/bhv/*" />
+  </waiver>
+  <waiver name="IMPLICIT_PORT_CONNECTION" severity="DISABLED">
+    <description>Don't care about missing .* connections
+    </description>
+    <match path="*"
+      message="IMPLICIT_PORT_CONNECTION: Cannot infer implicit connection for port(s) '*'" />
+  </waiver>
+  <waiver name="UNDEFINED_OPERATOR" severity="DISABLED">
+		<match path="*/vip/*" message="*"/>
+	</waiver>
+</waivers>

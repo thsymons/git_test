@@ -1,0 +1,7 @@
+#!/bin/csh -f
+
+echo '-sv -uvm -f ./autogen_tb_dv.f' >> $DVT_DOT_DVT/default.build
+
+dvt_bom_refresh
+
+

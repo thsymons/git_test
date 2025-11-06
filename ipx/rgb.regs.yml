@@ -1,0 +1,43 @@
+
+format_version: 1
+
+component 'rgb':
+  rtl_type:          static
+
+  #There is no verilog rtl file associated with this as we need to see the write flops for regmap purposes only
+  #This is implemented as a ruby generated APB slave called CTRL_KEYS_BANK.v.rv
+
+  regblock 'rgb':
+    width:        32
+    range:        0x08
+    reg_width:    32
+    offset:       0x0
+
+    reg 'reg1':
+      offset: 0x0
+      field 'field1':
+        lsb:        0
+        width:      2
+        access:     RW
+        visibility: internal
+        default:    0
+        desc:       foo
+
+    reg 'reg2':
+      offset: 0x4
+      field 'fa':
+        lsb:        0
+        width:      6
+        access:     RW
+        visibility: internal
+        default:    0
+        desc:       foo
+
+      field 'fb':
+        lsb:        6
+        width:      2
+        access:     RW
+        visibility: internal
+        default:    0
+        desc:       foo
+

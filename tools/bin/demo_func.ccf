@@ -1,0 +1,10 @@
+# The standard switches are documented here: 
+# https://docs.cirrus.com/display/VERIFA/Standard+CCF+File+Template
+
+select_functional
+set_covergroup -per_instance_default_one
+set_inheritance_aware_class_coverage -on
+set_covergroup -new_instance_reporting
+select_functional -ams_control
+select_functional -imm_asrt_class_package
+

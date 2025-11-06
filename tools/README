@@ -1,0 +1,20 @@
+The coverage files (*.ccf), run_stats.tcl (for recording run stats for the simulation), vManager filter file (*.flt) and waves/*.tcl have been set up at: /proj/demo/workareas/gkrish/revA0/chip/demo/verification/functional/tools/bin
+
+The jobman config file has been written to: /proj/demo/workareas/gkrish/revA0/chip/demo/verification/functional/tools/config/jobman.cfg
+
+The vsif template (jobman.vsif) and vManager launch collaterals populated at: /proj/demo/workareas/gkrish/revA0/chip/demo/verification/functional/tools/vsif
+
+Views and other vManager setup related files populated at: /proj/demo/workareas/gkrish/revA0/chip/demo/verification/functional/tools/vm_config
+
+The build and simulation recipes have been populated at: /proj/demo/workareas/gkrish/revA0/chip/demo/verification/functional/tools/make
+The default bom view for the UVM TB infrastructure is compile_uvmtb for RTL builds and compile_gate_uvmtb for GLS builds.
+If you want to change the above defaults, please edit /proj/demo/workareas/gkrish/revA0/chip/demo/verification/functional/tools/make/ProjMakefile.body gen_filelist target to match the correct table names.
+
+This file needs to go through 'p4 submit' as $WORK/setup/wsenv : /proj/demo/workareas/gkrish/revA0/chip/demo/verification/functional/tools/env_setup/env_vars
+
+To submit the (newly created) contents of /proj/demo/workareas/gkrish/revA0/chip/demo/verification/functional/tools to p4, follow these steps: (a) review files, (b) cd /proj/demo/workareas/gkrish/revA0/chip/demo/verification/functional/tools (c) p4 reconcile -a (d) p4 submit -d 'comment'
+
+After updating environment file/s and checking in the new jobman collateral files, do the following: (a) ace <proj> in a *new* terminal (b) jobman --version : this will show an error if there are basic issues still remaining with the setup (c) run jobman
+
+Please test out jobman before releasing changes to Perforce.
+

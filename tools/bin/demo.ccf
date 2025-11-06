@@ -1,0 +1,5 @@
+# The standard switches are documented here:
+# https://docs.cirrus.com/display/VERIFA/Standard+CCF+File+Template
+
+include_ccf ${DEMO}/tools/bin/demo_code.ccf
+include_ccf ${DEMO}/tools/bin/demo_func.ccf

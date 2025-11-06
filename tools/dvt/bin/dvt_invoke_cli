@@ -1,0 +1,15 @@
+#!/bin/csh -f
+
+set my_p4_client=`cat $WORK/.p4config | cut -d= -f2`
+
+dvt_cli.sh -workspace $DVT_WORKSPACE_LOC createProject $DVT_PROJECT_LOC -lang vlog -heap_size 4G -p4 P4PORT=$P4PORT,P4CLIENT=$my_p4_client,P4USER=$USER \
+-map crus_dv_lib        $WORK/crus_dv_lib \
+-map crus_pkg           $WORK/crus_pkg \
+-map tb                 $WORK/tb \
+-map vip                $WORK/vip \
+-map setup              $WORK/setup \
+-exclude projectRelativePath=\*/docs/sv/\*/latex \
+-exclude projectRelativePath=\*/docs/sv/\*/html \
+-exclude projectRelativePath=\*/docs/sv/\*/man \
+-force \
+ $1 &

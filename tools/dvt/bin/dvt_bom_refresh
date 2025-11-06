@@ -1,0 +1,4 @@
+#!/bin/csh -f
+
+echo "Running: bom verification -c compile_uvmtb  > $DVT_PROJECT_LOC/autogen_tb_dv.f"
+bom verification -c compile_uvmtb  > $DVT_PROJECT_LOC/autogen_tb_dv.f

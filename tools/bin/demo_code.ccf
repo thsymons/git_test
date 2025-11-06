@@ -1,0 +1,37 @@
+# The standard switches are documented here: 
+# https://docs.cirrus.com/display/VERIFA/Standard+CCF+File+Template
+
+#########################################
+# Project specific selection and deselection #
+#########################################
+# TBFIXME change the hierarchical reference to match the project's design organization
+select_coverage -all -inst tb_top.top_testbench.top_gasket...
+
+#########################################
+# Memories modules/instances to exclude #
+#########################################
+
+#########################################
+# Coverage collection configurations (Generic) #
+#########################################
+set_subprogram_scoring -used
+set_expr_scoring -control
+set_expr_coverable_operators -all
+set_com -on -log
+set_branch_scoring
+set_assign_scoring
+set_statement_scoring
+set_fsm_arc_scoring -on -module *
+set_expr_coverable_statements -all
+set_refinement_resilience
+set_toggle_strobe 1 ps
+set_glitch_strobe
+set_toggle_smart_refinement
+set_libcell_scoring -enable_vy
+set_parameterized_module_coverage -ignore_local_params
+# might have sim performance impact
+set_toggle_scoring -sv_mda 24
+set_toggle_scoring -sv_generate
+set_toggle_scoring -sv_enum
+set_toggle_scoring -sv_enum enable_mda
+

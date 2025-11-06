@@ -1,0 +1,7 @@
+# Settings file for finding unreachable code using jasper gold with the "xunr" tool.
+# See "% xunr --help" for the latest info.
+
+  XUNR_TOP=tb_top.tbname_instance.top_gasket.Idigtop
+  XUNR_SIMS_COVDB_SOURCE="/sims/dv_dev_tb/results/jhowell/trunk/jobman_coverage/dv_dev_tb_trunk_jhowell_Feb21_102240_175732_235/common_merged_files/"
+  XUNR_RESET_TIME="1000000" # picoseconds
+# vim: set filetype=sh :

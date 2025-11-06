@@ -1,0 +1,43 @@
+
+==============================================================
+    JasperGold Verification Results
+==============================================================
+    2019.12p001 64 bits for Linux64 2.6.32-431.11.2.el6.x86_64
+    Host Name: cadws669.crystal.cirrus.com
+    User Name: jhowell
+    Printed on: Tuesday, Feb25, 2020 02:00:53 PM CST
+    Working Directory: /proj/dv_dev_tb/workareas/jhowell/trunk/chip/dv_dev_tb/verification/functional/tools/jg_unr/proj_work
+
+
+==============================================================
+DESIGN INFO
+==============================================================
+    Top Level Module     : tb_top
+    Clocks               : <none>
+    Resets               : <none>
+    Global Stopats       :     demo_instance.top_gasket.Idigtop.ready_2_ready
+    Global Assumptions   :     demo_instance.top_gasket.Idigtop.ready_2_ready
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 2
+    Total Properties      : 1172
+          assumptions     : 3                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 3                   ( 100.0% )
+          assertions      : 0                   
+           - proven       : 0                   
+           - marked_proven: 0                   
+           - cex          : 0                   
+           - ar_cex       : 0                   
+           - undetermined : 0                   
+           - unprocessed  : 0                   
+           - error        : 0                   
+          covers          : 1169                
+           - unreachable  : 39                  ( 3.3% )
+           - covered      : 1089                ( 93.2% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 40                  ( 3.4% )
+           - unprocessed  : 1                   ( 0.1% )
+           - error        : 0                   ( 0.0% )

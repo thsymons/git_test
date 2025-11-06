@@ -1,0 +1,7 @@
+#!/bin/csh -f
+
+unsetenv CDS_AUTO_64BIT
+vm_launch.pl -enterprise -vsif jobman.vsif -batch
+while (! -e DONE)
+  sleep 5
+end

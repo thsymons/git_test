@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<waivers version="7">
+    <waiver apply-on="matched" name="Disable Empty loop@demo_fifo_scoreboard.sv">
+        <status>DISABLE</status>
+        <description>Disable all failures of check Empty loop in file demo_fifo_scoreboard.sv</description>
+        <paths regex="simple">
+            <path>*_fifo_scoreboard.sv</path>
+        </paths>
+        <check>Empty loop</check>
+    </waiver>
+    <waiver apply-on="matched" name="Do not use $display, $error and $fatal @demo_base_test\.sv-474">
+        <status>DISABLE</status>
+        <description>Check Do not use $display, $error and $fatal in file demo_base_test\.sv is DISABLED</description>
+        <paths regex="perl">
+            <path>.*_base_test\.sv</path>
+        </paths>
+        <check>Do not use $display, $error and $fatal</check>
+        <message-patterns regex="perl">
+            <message-pattern>\QBanned method call '$display()'!\E</message-pattern>
+        </message-patterns>
+    </waiver>
+    <waiver apply-on="matched" name="Do not use $display, $error and $fatal @demo_if\.sv-729">
+        <status>DISABLE</status>
+        <description>Check Do not use $display, $error and $fatal in file demo_if\.sv is DISABLED</description>
+        <paths regex="perl">
+            <path>.*demo_if\.sv</path>
+        </paths>
+        <check>Do not use $display, $error and $fatal</check>
+        <message-patterns regex="perl">
+            <message-pattern>\QBanned method call '$display()'!\E</message-pattern>
+        </message-patterns>
+    </waiver>
+    <waiver apply-on="matched" name="Do not use $display, $error and $fatal in tb_top.sv">
+        <status>DISABLE</status>
+        <description>Check Do not use $display, $error and $fatal in file tb_top.sv is DISABLED</description>
+        <paths regex="perl">
+            <path>.*/tb_top\.sv</path>
+        </paths>
+        <check>Do not use $display, $error and $fatal</check>
+        <message-patterns regex="perl">
+            <message-pattern>\QBanned method call '$display()'!\E</message-pattern>
+        </message-patterns>
+    </waiver>
+    <waiver apply-on="matched" name="R.1160">
+        <status>DISABLE</status>
+        <description>Check R.1160 DISABLED</description>
+        <paths regex="perl">
+            <path>.*demo_if\.sv</path>
+            <path>.*demo_assertions\.sv</path>
+            <path>.*demo_instance\.sv</path>
+            <path>.*tb_top\.sv</path>
+        </paths>
+        <check>R.1160</check>
+    </waiver>
+    <pre-waiver apply-on="matched" name="Everything in bhv, vip, rtl, or bhv_models">
+        <description>Do not lint the ones in bhv, vip, rtl, tech, or bhv_models</description>
+        <paths regex="simple">
+            <path>*/bhv_model_ip/*</path>
+            <path>*/bhv/*</path>
+            <path>*/vip/*</path>
+            <path>*/rtl/*</path>
+            <path>*/tech/*</path>
+            <path>*/xcelium/*</path>
+            <path>*/xceliumagile/*</path>
+            <path>*/Utilities/*</path>
+        </paths>
+    </pre-waiver>
+    <pre-waiver apply-on="matched" name="Do not use locally generated clock signals @demo_if.sv">
+        <description>Check Do not use locally generated clock signals in file demo_if.sv is DISABLED</description>
+        <paths regex="simple">
+            <path>*/demo_if.sv</path>
+        </paths>
+        <check>Do not use locally generated clock signals</check>
+    </pre-waiver>
+    <pre-waiver apply-on="matched" name="Do not use $test$plusargs @demo_cfg_item_base.sv">
+        <description>Check Do not use $test$plusargs in file demo_cfg_item_base.sv is DISABLED</description>
+        <paths regex="simple">
+            <path>*/cfg_items/generated/demo_*_cfg_item_base.sv</path>
+        </paths>
+        <check>Do not use $test$plusargs</check>
+    </pre-waiver>
+    <pre-waiver apply-on="matched" name="Do not use $value$plusargs @demo_config.sv">
+        <description>Check Do not use $value$plusargs in file demo_config.sv is DISABLED</description>
+        <paths regex="simple">
+            <path>*/demo_config.sv</path>
+        </paths>
+        <check>Do not use $value$plusargs</check>
+    </pre-waiver>
+    <pre-waiver apply-on="matched" name="Do not use $value$plusargs @demo_cfg_item_base.sv">
+        <description>Check Do not use $value$plusargs in file demo_cfg_item_base.sv is DISABLED</description>
+        <paths regex="simple">
+            <path>*/cfg_items/generated/demo_*_cfg_item_base.sv</path>
+        </paths>
+        <check>Do not use $value$plusargs</check>
+    </pre-waiver>
+    <pre-waiver apply-on="matched" name="Do not use $value$plusargs @demo_seq_test.sv">
+        <description>Check Do not use $value$plusargs in file demo_seq_test.sv is DISABLED</description>
+        <paths regex="simple">
+            <path>*/demo_seq_test.sv</path>
+        </paths>
+        <check>Do not use $value$plusargs</check>
+    </pre-waiver>
+</waivers>

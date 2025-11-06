@@ -1,0 +1,10 @@
+
+format_version: 1
+
+regmap demo:
+  range: 0x100000000
+
+  instance rgb:
+    offset:   0x0000_1000
+    file:     $WORK/chip/dv_dev_tb/verification/demo/ipx/rgb.regs.yml
+    title:    "Example registers"
